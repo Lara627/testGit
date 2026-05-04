@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours SQL - Initiation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Prism.js for SQL highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <h1>🌐 Qu’est-ce que SQL ?</h1>
+            <p class="subtitle">Structured Query Language : interrogez et gérez vos bases de données relationnelles.</p>
+        </header>
+
+        <main>
+            <section class="card intro">
+                <h2>Introduction</h2>
+                <p>SQL est le langage utilisé pour interroger et gérer des bases de données relationnelles (MySQL, PostgreSQL, SQL Server, Oracle, SQLite…).</p>
+                <p>Une base de données contient :</p>
+                <ul class="features-list">
+                    <li><span class="icon">📁</span> des tables</li>
+                    <li><span class="icon">🏷️</span> des colonnes (champs)</li>
+                    <li><span class="icon">📝</span> des lignes (enregistrements)</li>
+                </ul>
+
+                <h3>Exemple de table <code>clients</code></h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>id</th>
+                                <th>nom</th>
+                                <th>email</th>
+                                <th>ville</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Dupont</td>
+                                <td>dupont@mail.com</td>
+                                <td>Namur</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Martin</td>
+                                <td>martin@mail.com</td>
+                                <td>Bruxelles</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Durand</td>
+                                <td>durand@mail.com</td>
+                                <td>Liège</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div class="grid-layout">
+                <section class="card">
+                    <h2>📌 1. Lire des données : SELECT</h2>
+                    <p>Sélectionner tout :</p>
+                    <pre><code class="language-sql">SELECT * FROM clients;</code></pre>
+                    <p>Sélectionner certaines colonnes :</p>
+                    <pre><code class="language-sql">SELECT nom, email FROM clients;</code></pre>
+                </section>
+
+                <section class="card">
+                    <h2>🔍 2. Filtrer les résultats : WHERE</h2>
+                    <pre><code class="language-sql">SELECT * FROM clients
+WHERE ville = 'Bruxelles';</code></pre>
+                    <div class="operators">
+                        <h4>Opérateurs courants :</h4>
+                        <ul>
+                            <li><code>=</code> égal</li>
+                            <li><code>!=</code> ou <code>&lt;&gt;</code> différent</li>
+                            <li><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code></li>
+                            <li><code>LIKE</code> (recherche texte)</li>
+                            <li><code>IN</code></li>
+                            <li><code>BETWEEN</code></li>
+                        </ul>
+                    </div>
+                    <pre><code class="language-sql">SELECT * FROM clients
+WHERE nom LIKE 'Mar%';</code></pre>
+                </section>
+
+                <section class="card">
+                    <h2>🔢 3. Trier et limiter</h2>
+                    <p>Trier :</p>
+                    <pre><code class="language-sql">SELECT * FROM clients
+ORDER BY nom ASC;</code></pre>
+                    <p>Limiter le nombre de résultats :</p>
+                    <pre><code class="language-sql">SELECT * FROM clients
+LIMIT 5;</code></pre>
+                </section>
+
+                <section class="card">
+                    <h2>➕ 4. Ajouter des données : INSERT</h2>
+                    <pre><code class="language-sql">INSERT INTO clients (nom, email, ville)
+VALUES ('Dupont', 'dupont@mail.com', 'Namur');</code></pre>
+                </section>
+
+                <section class="card">
+                    <h2>✏️ 5. Modifier des données : UPDATE</h2>
+                    <div class="alert warning">
+                        <strong>⚠️ Attention :</strong> Toujours utiliser WHERE !
+                    </div>
+                    <pre><code class="language-sql">UPDATE clients
+SET ville = 'Liège'
+WHERE id = 3;</code></pre>
+                </section>
+
+                <section class="card">
+                    <h2>❌ 6. Supprimer des données : DELETE</h2>
+                    <pre><code class="language-sql">DELETE FROM clients
+WHERE id = 3;</code></pre>
+                    <div class="alert error">
+                        <strong>⚠️ Danger :</strong> Sans WHERE, toute la table est supprimée.
+                    </div>
+                </section>
+
+                <section class="card span-2">
+                    <h2>🔗 7. Relations entre tables : JOIN</h2>
+                    <p>Exemple de tables :</p>
+                    <ul class="simple-list">
+                        <li><code>clients</code> (id, nom)</li>
+                        <li><code>commandes</code> (id, client_id, date_commande)</li>
+                    </ul>
+                    <pre><code class="language-sql">SELECT clients.nom, commandes.date_commande
+FROM clients
+JOIN commandes ON clients.id = commandes.client_id;</code></pre>
+                </section>
+
+                <section class="card span-2">
+                    <h2>📊 8. Fonctions utiles</h2>
+                    <div class="grid-2-col">
+                        <div>
+                            <p>Compter :</p>
+                            <pre><code class="language-sql">SELECT COUNT(*) FROM clients;</code></pre>
+                        </div>
+                        <div>
+                            <p>Grouper :</p>
+                            <pre><code class="language-sql">SELECT ville, COUNT(*) FROM clients
+GROUP BY ville;</code></pre>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="bottom-section">
+                <section class="card tips">
+                    <h2>🧠 Bonnes pratiques</h2>
+                    <ul>
+                        <li>Écris les mots-clés SQL en <strong>MAJUSCULES</strong> (lisibilité)</li>
+                        <li>Teste toujours tes <code>SELECT</code> avant un <code>UPDATE</code> ou <code>DELETE</code></li>
+                        <li>Sauvegarde tes données importantes</li>
+                    </ul>
+                </section>
+
+                <section class="card training">
+                    <h2>🚀 Pour t’entraîner</h2>
+                    <p>Tu peux pratiquer gratuitement sur :</p>
+                    <ul>
+                        <li>SQLite (local)</li>
+                        <li>MySQL / PostgreSQL</li>
+                        <li>Sites d’entraînement en ligne (exercices SQL)</li>
+                    </ul>
+                </section>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Cours SQL interactif - Créé avec passion</p>
+        </footer>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
